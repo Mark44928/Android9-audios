@@ -20,23 +20,63 @@
 <script defer src="assets/family.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#140c08;--p:#21120d;--b:#4c3127;--t:#f7e9e0;--m:#c2a79a;--a:#ff8a65;--a2:#ffd166}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(80% 55% at 50% 0,#402016,var(--bg));color:var(--t);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
-main{max-width:800px;margin:auto;padding:42px 20px 64px}a{color:var(--a2)}.back{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--m)}
-.k{color:var(--a);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin:28px 0 8px}h1{font-size:clamp(2.8rem,10vw,5.8rem);line-height:.9;letter-spacing:-.06em;margin:0}
-.lede{font-size:1.16rem;color:var(--m);max-width:60ch}.buttons{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.btn{padding:9px 14px;border:1px solid var(--b);border-radius:9px;background:var(--p);color:var(--t);text-decoration:none}.btn.primary{border-color:var(--a);color:var(--a)}
-pre{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:13px;overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:0;list-style:none}.grid li{background:var(--p);border:1px solid var(--b);border-radius:10px;padding:12px;color:var(--m)}.grid b{display:block;color:var(--a2)}footer{margin-top:32px;border-top:1px solid var(--b);padding-top:14px;color:var(--m);font-size:.78rem}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(90% 60% at 12% 0,#402016,var(--bg) 60%);color:var(--t);font:16px/1.55 ui-monospace,"Cascadia Code","JetBrains Mono",monospace}
+a{color:var(--a2);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.back{display:inline-block;margin-top:26px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(2rem,5vw,3.5rem) 0 2rem}
+.k{color:var(--a);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(2.8rem,9vw,5rem);line-height:.9;letter-spacing:-.05em;margin:0;font-weight:700}
+.lede{font-size:1.1rem;color:var(--m);max-width:48ch;margin:1rem 0 1.6rem}
+.buttons{display:flex;flex-wrap:wrap;gap:10px}.btn{padding:10px 15px;border:1px solid var(--b);border-radius:9px;background:var(--p);color:var(--t);transition:transform .15s,border-color .15s}.btn:hover{transform:translateY(-2px);border-color:var(--a);text-decoration:none}.btn.primary{border-color:var(--a);color:#1a0a02;background:var(--a);font-weight:600}
+
+/* waveform visual */
+.wave{background:#0f0906;border:1px solid var(--b);border-radius:14px;padding:1.4rem;box-shadow:0 30px 60px -30px #000}
+.wave .bars{display:flex;align-items:flex-end;gap:4px;height:120px}
+.wave .bars i{flex:1;border-radius:3px;background:linear-gradient(180deg,var(--a),var(--a2))}
+.wave .meta{display:flex;justify-content:space-between;margin-top:1rem;font-size:.76rem;color:var(--m)}
+.wave .meta b{color:var(--t)}
+
+pre{background:#0f0906;border:1px solid var(--b);border-left:3px solid var(--a);border-radius:8px;padding:14px;overflow:auto;font-size:.84rem;margin:1.6rem 0}
+.shot{width:100%;border:1px solid var(--b);border-radius:14px;margin:1.5rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);border-radius:12px;overflow:hidden;margin:1.8rem 0}
+.grid li{background:var(--p);padding:14px 16px;color:var(--m);list-style:none;font-size:.9rem}
+.grid b{display:block;color:var(--a2);margin-bottom:2px}
+footer{margin:2.5rem 0 3rem;border-top:1px solid var(--b);padding-top:14px;color:var(--m);font-size:.78rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.wave{order:-1}.wave .bars{height:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<main>
+<main class="wrap">
 <a class="back" href="https://mark44928.github.io/Mark44928/">← Family hub</a>
-<p style="margin:18px 0 0"><img src="assets/logo.svg" alt="Android9-audios logo" width="760" style="width:100%;height:auto;display:block;border:0"></p>
-<p class="k">Audio · Android 9 · archive</p>
-<h1>Android9-audios</h1>
-<p class="lede">217 stock Android 9 sounds in one archive: alarms, notifications, ringtones and UI clicks. Every file is checksummed, and you can browse the list without unpacking anything.</p>
-<p><img src="docs/screenshot-catalog.png" alt="Android9-audios catalog"></p>
-<div class="buttons"><a class="btn primary" href="catalog.html">Offline catalog (217 tracks)</a><a class="btn" href="https://github.com/Mark44928/Android9-audios">Source &amp; download</a><a class="btn" href="https://github.com/Mark44928/Android9-audios/releases">Releases</a><a class="btn" href="https://mark44928.github.io/Mark44928/">Project hub</a></div>
+
+<header class="hero">
+  <div>
+    <p class="k">Audio · Android 9 · archive</p>
+    <h1>Android9-audios</h1>
+    <p class="lede">217 stock Android 9 sounds in one archive: alarms, notifications, ringtones and UI clicks. Every file is checksummed, and you can browse the list without unpacking anything.</p>
+    <div class="buttons"><a class="btn primary" href="catalog.html">Offline catalog (217 tracks)</a><a class="btn" href="https://github.com/Mark44928/Android9-audios">Source &amp; download</a></div>
+  </div>
+  <div class="wave" aria-hidden="true">
+    <div class="bars">
+      <i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:95%"></i><i style="height:60%"></i><i style="height:35%"></i><i style="height:75%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:85%"></i><i style="height:30%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:45%"></i><i style="height:60%"></i><i style="height:80%"></i>
+    </div>
+    <div class="meta"><span>alarms · notifications · ringtones · ui</span><span><b>217</b> files</span></div>
+  </div>
+</header>
+
 <pre>git clone https://github.com/Mark44928/Android9-audios.git
 cd Android9-audios &amp;&amp; bash verify.sh &amp;&amp; bash extract.sh</pre>
-<ul class="grid"><li><b>217 sounds</b>alarms, notifications, ringtones, UI</li><li><b>SHA-256</b>outer archive and every inner file</li><li><b>Random picker</b>filter by category and count</li><li><b>No repo writes</b>extract uses TMPDIR</li></ul>
-<footer>Stock AOSP audio assets. Check the licensing note before republishing the sounds.</footer>
+
+<img class="shot" src="docs/screenshot-catalog.png" alt="Android9-audios catalog">
+
+<ul class="grid">
+  <li><b>217 sounds</b>alarms, notifications, ringtones, UI</li>
+  <li><b>SHA-256</b>outer archive and every inner file</li>
+  <li><b>Random picker</b>filter by category and count</li>
+  <li><b>No repo writes</b>extract uses TMPDIR</li>
+</ul>
+
+<footer>Stock AOSP audio assets. Check the licensing note before republishing the sounds. · <a href="https://github.com/Mark44928/Android9-audios/releases">Releases</a></footer>
 </main>
 </html>
