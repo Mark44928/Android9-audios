@@ -1,5 +1,9 @@
 <h1 align="center">Android 9 Audio Files</h1>
 
+[![CI](https://github.com/Mark44928/Android9-audios/actions/workflows/ci.yml/badge.svg)](https://github.com/Mark44928/Android9-audios/actions/workflows/ci.yml)
+[![Pages](https://github.com/Mark44928/Android9-audios/actions/workflows/pages.yml/badge.svg)](https://github.com/Mark44928/Android9-audios/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 <p align="center">
   <b>📦 217 stock ringtones, alarms, notifications, and UI sounds extracted from Android 9 (Pie) — all in .ogg format.</b>
 </p>
