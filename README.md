@@ -29,12 +29,6 @@
 
 **Keywords:** android, audio, ringtones, alarms, notifications, ui-sounds, ogg, sound-assets, android-9, android-pie, custom-rom, android-development, media-files, stock-sounds
 
-<!-- screenshots -->
-
-## Screenshots
-
-![Android9-audios catalog (live)](docs/screenshot-web.png)
-
 ## Table of Contents
 
 - [What's Inside](#whats-inside)
@@ -244,7 +238,6 @@ Found a missing file or want to add audio from another Android version? Open a P
   README stat against the archive itself
 
 ---
-
 
 ## 🛠️ More from Mark44928
 
