@@ -27,3 +27,5 @@ jobs:
         run: bash gen-catalog.sh --check
       - name: Playlist export is safe and complete
         run: bash tests/test_export_m3u.sh
+      - name: Browse listing modes and rc contracts
+        run: bash tests/test_browse.sh

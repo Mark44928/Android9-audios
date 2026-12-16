@@ -9,9 +9,11 @@ fi
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "help" ]; then
     cat <<USAGE
 Usage:
-  bash verify.sh    Verify the tarball's SHA256 against SHA256SUMS.txt (read-only)
+  bash verify.sh    Verify the .7z archive's SHA256 against SHA256SUMS.txt (read-only)
+                   Also accepts --version / -V / version.
   bash extract.sh    Extract to a temporary directory (TMPDIR, never into the repo)
-  bash tests/audio_stats.sh   Print per-codec bitrates and durations
+  bash tests/audio_stats.sh   Re-derive the archive's file counts and sample
+                    rates from the .7z and check them against the README
 
 Environment:
   TMPDIR  Where the archive is extracted and temporary files are written
@@ -34,12 +36,12 @@ EXPECTED_FILES=217
 echo "Verifying $ARCHIVE..."
 
 if [[ ! -f "$ARCHIVE" ]]; then
-    echo "ERROR: Archive not found: $ARCHIVE"
+    echo "ERROR: Archive not found: $ARCHIVE (run this script from the repo root, e.g. cd Android9-audios && bash verify.sh)" >&2
     exit 1
 fi
 
 if [[ ! -f "$SUMS" ]]; then
-    echo "ERROR: Checksum file not found: $SUMS"
+    echo "ERROR: Checksum file not found: $SUMS (run this script from the repo root, e.g. cd Android9-audios && bash verify.sh)" >&2
     exit 1
 fi
 
@@ -70,7 +72,7 @@ if command -v 7z &>/dev/null; then
     echo "✓ File count matches the advertised $EXPECTED_FILES"
 else
     echo "Archive contents:"
-    echo "  (7z not installed, cannot list contents — install with 'pkg install p7zip')"
+    echo "  (7z not installed, cannot list contents — install with 'pkg install 7zip')"
 fi
 
 echo

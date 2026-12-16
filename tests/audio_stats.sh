@@ -3,9 +3,10 @@
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "help" ]; then
     cat <<USAGE
 Usage:
-  bash verify.sh    Verify the tarball's SHA256 against SHA256SUMS.txt (read-only)
+  bash verify.sh    Verify the .7z archive's SHA256 against SHA256SUMS.txt (read-only)
   bash extract.sh    Extract to a temporary directory (TMPDIR, never into the repo)
-  bash tests/audio_stats.sh   Print per-codec bitrates and durations
+  bash tests/audio_stats.sh   Re-derive the archive's file counts and sample
+                    rates from the .7z and check them against the README
 
 Environment:
   TMPDIR  Where the archive is extracted and temporary files are written
@@ -34,6 +35,9 @@ else
 fi
 work="$TMPDIR/a9-stats"
 rm -rf "$work"; mkdir -p "$work"
+# The stats extraction tree is disposable: remove it on exit so repeated runs
+# don't pile up copies of the archive's contents in $TMPDIR.
+trap 'rm -rf "$work"' EXIT
 
 7z x -y -o"$work" "audios from Android 9.7z" >/dev/null
 

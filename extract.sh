@@ -7,12 +7,14 @@ fi
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "help" ]; then
     cat <<USAGE
 Usage:
-  bash verify.sh    Verify the tarball's SHA256 against SHA256SUMS.txt (read-only)
+  bash verify.sh    Verify the .7z archive's SHA256 against SHA256SUMS.txt (read-only)
   bash extract.sh    Extract to a temporary directory (TMPDIR, never into the repo)
+                   Also accepts --version / -V / version.
   bash extract.sh --only alarms,ui
                      Verify everything, then keep only the named categories
                      (alarms, notifications, ringtones, ui)
-  bash tests/audio_stats.sh   Print per-codec bitrates and durations
+  bash tests/audio_stats.sh   Re-derive the archive's file counts and sample
+                    rates from the .7z and check them against the README
 
 Environment:
   TMPDIR  Where the archive is extracted and temporary files are written
@@ -89,7 +91,7 @@ if [[ ! -f "$ARCHIVE" ]]; then
     exit 1
 fi
 if ! command -v 7z >/dev/null 2>&1; then
-    echo "ERROR: 7z is required — install with 'pkg install p7zip'" >&2
+    echo "ERROR: 7z is required — install with 'pkg install 7zip'" >&2
     exit 1
 fi
 

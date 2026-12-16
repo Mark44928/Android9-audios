@@ -55,7 +55,7 @@ else
 fi
 
 command -v 7z >/dev/null 2>&1 || {
-    echo "ERROR: 7z is required — install with 'pkg install p7zip'" >&2
+    echo "ERROR: 7z is required — install with 'pkg install 7zip'" >&2
     exit 1
 }
 [ -f "$ARCHIVE" ] || { echo "ERROR: archive not found: $ARCHIVE" >&2; exit 1; }

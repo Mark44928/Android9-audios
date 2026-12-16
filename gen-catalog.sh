@@ -11,14 +11,14 @@ ARCHIVE="audios from Android 9.7z"
 OUT="catalog.html"
 
 command -v 7z >/dev/null 2>&1 || {
-    echo "ERROR: 7z is required — install with 'pkg install p7zip'" >&2
+    echo "ERROR: 7z is required — install with 'pkg install 7zip'" >&2
     exit 1
 }
 command -v python3 >/dev/null 2>&1 || {
     echo "ERROR: python3 is required" >&2
     exit 1
 }
-[ -f "$ARCHIVE" ] || { echo "ERROR: archive not found: $ARCHIVE" >&2; exit 1; }
+[ -f "$ARCHIVE" ] || { echo "ERROR: archive not found: $ARCHIVE (run this script from the repo root, e.g. cd Android9-audios && bash gen-catalog.sh)" >&2; exit 1; }
 
 CHECK=0
 [ "${1:-}" = "--check" ] && CHECK=1
@@ -67,12 +67,18 @@ counts = {c: sum(1 for t in tracks if t["category"] == c) for c in CAP}
 if len(tracks) != 217:
     sys.exit(f"ERROR: expected 217 .ogg files in archive, found {len(tracks)}")
 
-data = json.dumps({"tracks": tracks, "counts": counts}, separators=(",", ":"))
+# archiveBytes comes from the .7z on disk, so the catalog never hardcodes a size.
+archive_bytes = int(sys.argv[2])
+data = json.dumps({"tracks": tracks, "counts": counts, "archiveBytes": archive_bytes}, separators=(",", ":"))
+MARKER = "/*__CATALOG_DATA__*/null"
 html = open("catalog.template.html", encoding="utf-8").read()
-html = html.replace("/*__CATALOG_DATA__*/null", data)
-open(sys.argv[1], "w", encoding="utf-8").write(html)
+if MARKER not in html:
+    sys.exit(f"ERROR: catalog.template.html is missing the data marker {MARKER}")
+html = html.replace(MARKER, data)
+with open(sys.argv[1], "w", encoding="utf-8") as fh:
+    fh.write(html)
 print(f"catalog: {len(tracks)} tracks " + " ".join(f"{k}={v}" for k, v in counts.items()))
-' "$OUT"
+' "$OUT" "$(wc -c < "$ARCHIVE")"
 
 if [ "$CHECK" = 1 ]; then
     cmp -s "$OUT" catalog.html && { echo "OK  catalog.html is up to date"; exit 0; }

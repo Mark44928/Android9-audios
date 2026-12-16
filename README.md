@@ -15,8 +15,8 @@
   <a href="https://github.com/Mark44928/Android9-audios/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Mark44928/Android9-audios?color=blue" alt="License"/></a>
   <img src="https://img.shields.io/badge/Android-9%20(Pie)-green" alt="Android Version"/>
   <img src="https://img.shields.io/badge/files-217-blue" alt="File Count"/>
-  <img src="https://img.shields.io/badge/list%20version-v1.1.0-blue" alt="Version"/>
-  <img src="https://img.shields.io/badge/size-~8.7MB-orange" alt="Size"/>
+  <img src="https://img.shields.io/badge/list%20version-v1.2.0-blue" alt="Version"/>
+  <img src="https://img.shields.io/badge/size-~8.3MiB-orange" alt="Size"/>
 </p>
 
 ---
@@ -32,10 +32,14 @@
 ## Table of Contents
 
 - [What's Inside](#whats-inside)
+- [Perfect For](#perfect-for)
 - [Download](#download)
+  - [How verification works](#how-verification-works)
+  - [Browse, play, and pick a track](#browse-play-and-pick-a-track)
 - [Installation](#installation)
 - [File Listing](#file-listing)
 - [Contributing](#contributing)
+- [Changelog](#changelog)
 - [License](#license)
 
 ---
@@ -63,7 +67,7 @@
 
 ## Download
 
-[Download the archive (8.7 MB)](https://github.com/Mark44928/Android9-audios/raw/main/audios%20from%20Android%209.7z)
+[Download the archive (8.3 MiB)](https://github.com/Mark44928/Android9-audios/raw/main/audios%20from%20Android%209.7z)
 
 Verify the download (optional):
 
@@ -108,12 +112,47 @@ Verify the download any time with the bundled checker (it checks the SHA-256
 bash verify.sh
 ```
 
+### How verification works
+
+Three independent layers, all re-derived from the committed archive itself —
+nothing is trusted from memory, and no script ever writes into the repo
+(extraction always lands under `$TMPDIR`):
+
+1. **Outer archive** — `verify.sh` checks the `.7z`'s SHA-256 against
+   [`SHA256SUMS.txt`](SHA256SUMS.txt) and asserts it still holds exactly 217
+   `.ogg` files, so a truncated or re-packed archive fails loudly.
+2. **Inner files** — `extract.sh` verifies the outer hash *before* extracting,
+   then checks all 217 extracted files byte-for-byte against
+   [`SHA256SUMS-full.txt`](SHA256SUMS-full.txt) — the outer checksum alone
+   cannot detect corruption inside the archive.
+3. **Documented stats** — `tests/audio_stats.sh` re-extracts the archive and
+   re-derives every number this README advertises (file counts, sample rates),
+   so the docs cannot drift from the payload; `gen-catalog.sh --check` does
+   the same for `catalog.html`.
+
+Make targets wrap the same scripts:
+
+```bash
+make check         # layers 1 + 3 (SHA-256 + file count, stats re-derivation)
+make test          # fast regression tests (playlist export, catalog drift)
+make extract       # layer 2 (extract to $TMPDIR, verify all 217 files)
+make catalog       # regenerate catalog.html from the archive listing
+make browse        # grouped listing of the archive contents
+make clean         # remove $TMPDIR leftovers
+```
+
+### Browse, play, and pick a track
+
 Want to see what's inside without unpacking anything? `browse.sh` is a
 read-only listing — it writes nothing:
 
 ```bash
-bash browse.sh            # every path in the archive
-bash browse.sh alarm      # only names matching "alarm"
+bash browse.sh                  # grouped listing: category, count, size, total
+bash browse.sh alarm            # case-insensitive name filter
+bash browse.sh -c ui            # only one category (alarms|notifications|ringtones|ui)
+bash browse.sh --counts         # category summary only
+bash browse.sh --paths          # one archive path per line (pipe-friendly)
+bash browse.sh --page           # page the listing through $PAGER
 ```
 
 Playing these on a desktop player? `export-m3u.sh` writes an `.m3u`
@@ -139,9 +178,11 @@ bash random.sh --extract      # prints it and extracts just that file
 ```
 
 Prefer a browser? [`catalog.html`](catalog.html) is a searchable, fully
-offline catalog of all 217 tracks grouped by category — no audio files are
-hosted there, the page only lists the paths inside the archive. It is
-generated from the archive itself and deployed with GitHub Pages:
+offline catalog of all 217 tracks grouped by category — filter by name, jump
+to a category, sort by size, and watch per-category totals. No audio files
+are hosted there; the page only lists the archive's internal paths (durations
+aren't stored in the archive listing, so none are shown). It is generated
+from the archive itself, drift-checked in CI, and deployed with GitHub Pages:
 
 ```bash
 bash gen-catalog.sh           # regenerate catalog.html from `7z l -slt`
@@ -223,6 +264,19 @@ Found a missing file or want to add audio from another Android version? Open a P
 ---
 
 ## Changelog
+
+### v1.2.0
+- **Catalog overhaul**: `catalog.html` now shows track names with sizes (full
+  archive path on hover), per-category and running size totals, a name/size
+  sort control, and an accessible live result count — restyled to match the
+  homepage's paper/ink palette. The archive's byte size is injected at
+  generation time instead of being hardcoded
+- **`browse.sh` upgrade**: grouped listing with per-category counts and sizes,
+  `-c/--category` filter, `--counts` summary mode, `--paths` machine-readable
+  mode (the old output format), `--page` pager support, and `--help`
+- `tests/audio_stats.sh` now removes its temporary extraction tree on exit
+- New Makefile targets: `make test`, `make catalog`, `make catalog-check`,
+  `make browse`
 
 ### v1.1.0
 - `verify.sh` now asserts the archive still holds **217** files (a truncated or
