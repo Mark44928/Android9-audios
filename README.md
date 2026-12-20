@@ -259,7 +259,7 @@ Dock.ogg, Effect_Tick.ogg, KeypressDelete.ogg, KeypressInvalid.ogg, KeypressRetu
 
 ## Contributing
 
-Found a missing file or want to add audio from another Android version? Open a PR or [submit an issue](https://github.com/Mark44928/Android9-audios/issues). All contributors follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Found a missing file or want to add audio from another Android version? Open a PR or [submit an issue](https://github.com/Mark44928/Android9-audios/issues).
 
 ---
 
